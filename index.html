@@ -339,9 +339,9 @@ function askText(title, msg, val, ok) {
     d.addEventListener('cancel', () => { d.remove(); res(null); }); d.showModal ? d.showModal() : d.setAttribute('open', ''); setTimeout(() => d.querySelector('#atx').focus(), 50); });
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) { ACT = b; setTimeout(() => { if (ACT === b) ACT = null; }, 0); } }, true);
-const WRITE = { payFromStatement: 'جارٍ التسجيل…', unmatch: 'جارٍ فك المطابقة…', exportAll: 'جارٍ تجهيز ملف Excel…', yearReceipts: 'جارٍ تجهيز السندات…', yearVouchers: 'جارٍ تجهيز السندات…', setUser: 'جارٍ الحفظ…', cancelDeposit: 'جارٍ الإلغاء…', backupNow: 'جارٍ النسخ…', exportData: 'جارٍ تجهيز ملف Excel…', exportReport: 'جارٍ الحفظ في Drive…', createOrder: 'جارٍ إصدار السند…', attachTransfer: 'جارٍ رفع الإيصال…', matchOrder: 'جارٍ المطابقة…', cancelOrder: 'جارٍ الإلغاء…', payOrderManual: 'جارٍ التسجيل…', getVoucher: 'جارٍ فتح السند…', login: 'جارٍ الدخول…', addDeposit: 'جارٍ الحفظ…', addDeposits: 'جارٍ حفظ الإيرادات…', addPayment: 'جارٍ تسجيل الصرف…', saveBeneficiary: 'جارٍ الحفظ…', saveAllocation: 'جارٍ الحفظ…', addUser: 'جارٍ الإضافة…', renameUser: 'جارٍ الحفظ…', resetCode: 'جارٍ الإنشاء…', saveSettings: 'جارٍ الحفظ…', getReceipt: 'جارٍ فتح السند…', publicReport: 'جارٍ إعداد التقرير…', saveReportTexts: 'جارٍ حفظ نصوص التقرير…', annualReport: 'جارٍ تجهيز التقرير…', reportFonts: 'جارٍ تحميل خطوط التقرير…' };
+const WRITE = { payFromStatement: 'جارٍ التسجيل…', unmatch: 'جارٍ فك المطابقة…', exportAll: 'جارٍ تجهيز ملف Excel…', yearReceipts: 'جارٍ تجهيز السندات…', yearVouchers: 'جارٍ تجهيز السندات…', setUser: 'جارٍ الحفظ…', cancelDeposit: 'جارٍ الإلغاء…', backupNow: 'جارٍ النسخ…', exportData: 'جارٍ تجهيز ملف Excel…', exportReport: 'جارٍ الحفظ في Drive…', createOrder: 'جارٍ إصدار السند…', matchOrder: 'جارٍ المطابقة…', cancelOrder: 'جارٍ الإلغاء…', payOrderManual: 'جارٍ التسجيل…', getVoucher: 'جارٍ فتح السند…', login: 'جارٍ الدخول…', addDeposit: 'جارٍ الحفظ…', addDeposits: 'جارٍ حفظ الإيرادات…', addPayment: 'جارٍ تسجيل الصرف…', saveBeneficiary: 'جارٍ الحفظ…', saveAllocation: 'جارٍ الحفظ…', addUser: 'جارٍ الإضافة…', renameUser: 'جارٍ الحفظ…', resetCode: 'جارٍ الإنشاء…', saveSettings: 'جارٍ الحفظ…', getReceipt: 'جارٍ فتح السند…', publicReport: 'جارٍ إعداد التقرير…', saveReportTexts: 'جارٍ حفظ نصوص التقرير…', annualReport: 'جارٍ تجهيز التقرير…', reportFonts: 'جارٍ تحميل خطوط التقرير…' };
 WRITE.getReceipt = 'جارٍ فتح السند…';
-const DONE = { cancelDeposit: 'أُلغي سند القبض', backupNow: 'حُفظت النسخة الاحتياطية', attachTransfer: 'تم حفظ الإيصال', matchOrder: 'تمت المطابقة مع الكشف', cancelOrder: 'أُلغي سند الصرف', payOrderManual: 'سُجّل المصروف', addDeposit: 'تم حفظ الإيداع', addPayment: 'تم تسجيل الصرف', saveBeneficiary: 'تم حفظ المستفيد', saveAllocation: 'تم حفظ المقدّر والمحجوز', saveSettings: 'تم حفظ الإعدادات', unmatch: 'فُكّت المطابقة', addUser: 'تمت إضافة المستخدم', setUser: 'تم حفظ المستخدم', renameUser: 'تم تغيير الاسم', resetCode: 'تم إنشاء رمز جديد', saveReportTexts: 'حُفظت نصوص التقرير' };
+const DONE = { cancelDeposit: 'أُلغي سند القبض', backupNow: 'حُفظت النسخة الاحتياطية', matchOrder: 'تمت المطابقة مع الكشف', cancelOrder: 'أُلغي سند الصرف', payOrderManual: 'سُجّل المصروف', addDeposit: 'تم حفظ الإيداع', addPayment: 'تم تسجيل الصرف', saveBeneficiary: 'تم حفظ المستفيد', saveAllocation: 'تم حفظ المقدّر والمحجوز', saveSettings: 'تم حفظ الإعدادات', unmatch: 'فُكّت المطابقة', addUser: 'تمت إضافة المستخدم', setUser: 'تم حفظ المستخدم', renameUser: 'تم تغيير الاسم', resetCode: 'تم إنشاء رمز جديد', saveReportTexts: 'حُفظت نصوص التقرير' };
 function toast(m, bad) {
   const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add('show')); setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2800);
@@ -775,8 +775,56 @@ let FABY = 0, FABT = 0;
 window.addEventListener('scroll', () => { if (FABT) return; FABT = requestAnimationFrame(() => { FABT = 0; const y = window.scrollY, f = $('#fab'); if (!f) return;
   if (y < 60) f.classList.remove('mini'); else if (y > FABY + 6) f.classList.add('mini'); else if (y < FABY - 6) f.classList.remove('mini'); FABY = y; }); }, { passive: true });
 function setFab(n) {
-  const adm = me && me.role === 'admin', F = RO() ? null : { imp: ['إيداع يدوي', () => sub('add')], list: ['إيداع يدوي', () => sub('add')] }[n];
+  const adm = me && me.role === 'admin', F = RO() ? null : { imp: ['إيداع يدوي', () => sub('add')], list: ['إيداع يدوي', () => sub('add')], ben: adm ? ['صرف يدوي', manualPay] : null, ops: adm ? ['صرف يدوي', manualPay] : null }[n];
   const b = $('#fab'); b.classList.remove('mini'); b.classList.toggle('hid', !F); if (!F) return; b.querySelector('span').textContent = F[0]; b.setAttribute('aria-label', F[0]); b.onclick = F[1];
+}
+/* ===== صرف يدوي: يصدر سند الصرف ويسجّل الصرف في خطوة واحدة (مستفيد أو مصروف تشغيلي) — مسار احتياطي إذا تعطّل استيراد الكشف ===== */
+async function manualPay() {
+  const d = document.createElement('dialog'); d.className = 'dlg'; d.style.cssText = 'max-height:88vh;overflow:auto;width:min(420px,92vw)';
+  const OPC = ['دراسة اجتماعية ميدانية', 'مراجعة الحسابات', 'خدمات محاسبية', 'رسوم بنكية', 'اشتراكات وخدمات', 'أخرى'];
+  let y = '', bens = [], busy = false;
+  d.innerHTML = '<h3>صرف يدوي</h3><p class="lbl">يصدر سند الصرف ويُسجَّل الصرف مباشرة دون كشف.</p>' +
+    '<label>نوع الصرف</label><select id="mpk"><option value="b">لمستفيد</option><option value="o">مصروف تشغيلي</option></select>' +
+    '<label>التاريخ</label><input id="mpd" type="date" value="' + today() + '">' +
+    '<div id="mbb"><label>المستفيد</label><select id="mpb"></select><div class="lbl" id="mpav" style="margin-top:6px"></div>' +
+    '<label>النوع</label><select id="mpt"><option>زكاة</option><option>صدقة</option></select>' +
+    '<label>المرحلة</label><select id="mps"><option value="">غير محددة</option><option>قبل رمضان</option><option>في رمضان</option><option>أخرى</option></select>' +
+    '<label>اسم المستلم (إن كان غير المستفيد، مثل ولي الأمر)</label><input id="mprc"></div>' +
+    '<div id="mbo" style="display:none"><label>الجهة المستفيدة</label><input id="mppy"><label>بند المصروف</label><select id="mpc">' + OPC.map(c => '<option>' + c + '</option>').join('') + '</select></div>' +
+    '<label>المبلغ</label><input id="mpa" inputmode="decimal">' +
+    '<label>الموافقة من (الأمين الذي وافق)</label><input id="mpap">' +
+    '<label>رقم حساب أو آيبان المستلم (اختياري)</label><input id="mpac" inputmode="text">' +
+    '<label>البيان (اختياري)</label><input id="mpn"><div id="mpe"></div>' +
+    '<div class="btnrow"><button class="btn" value="ok" id="mpok">حفظ وإصدار السند</button><button class="btn alt" value="no">إلغاء</button></div>';
+  document.body.appendChild(d);
+  const $d = q => d.querySelector(q), kind = () => $d('#mpk').value, curBen = () => bens.find(b => b.id === $d('#mpb').value);
+  const showAv = () => { const b = curBen(); $d('#mpav').innerHTML = b ? 'المتاح من المحجوز لسنة ' + esc(y) + ': <b>' + R(b.reserved - b.paid - b.pending) + '</b>' : ''; };
+  const fillBen = () => { const b = curBen(); if (!b || kind() !== 'b') return; $d('#mprc').value = b.name; $d('#mpac').value = b.account || ''; showAv(); };
+  const loadBen = async () => { const ny = hijri($d('#mpd').value || today()).split('-')[2]; $d('#mps').value = hStage($d('#mpd').value || today()); if (ny === y) return; y = ny;
+    try { bens = await call('listBeneficiaries', { year: y }); } catch (e) { bens = []; }
+    const keep = $d('#mpb').value; $d('#mpb').innerHTML = bens.map(b => '<option value="' + esc(b.id) + '">' + b.serial + ' — ' + esc(b.name) + '</option>').join(''); if (keep && bens.some(b => b.id === keep)) $d('#mpb').value = keep; fillBen(); };
+  $d('#mpk').onchange = () => { $d('#mbb').style.display = kind() === 'b' ? '' : 'none'; $d('#mbo').style.display = kind() === 'o' ? '' : 'none'; if (kind() === 'o') $d('#mpac').value = ''; else fillBen(); };
+  $d('#mpb').onchange = fillBen; $d('#mpd').onchange = loadBen;
+  d.addEventListener('click', async e => {
+    const v = e.target.value; if (e.target === d || v === 'no') { d.close(); d.remove(); return; } if (v !== 'ok' || busy) return;
+    const err = m => { $d('#mpe').innerHTML = '<div class="msg">' + esc(m) + '</div>'; };
+    const date = $d('#mpd').value, amt = $d('#mpa').value, ap = $d('#mpap').value.trim();
+    if (!date) return err('اختر التاريخ.'); if (!(Number(String(amt).replace(/,/g, '')) > 0)) return err('اكتب المبلغ.');
+    if (kind() === 'b' && !curBen()) return err('اختر المستفيد.'); if (kind() === 'o' && !$d('#mppy').value.trim()) return err('اكتب الجهة المستفيدة.'); if (!ap) return err('اكتب اسم من وافق على الصرف.');
+    busy = true; $d('#mpok').disabled = true; let num = null, oid = null;
+    try {
+      const base = { year: y, amount: amt, approver: ap, account: $d('#mpac').value, note: $d('#mpn').value };
+      const r = await call('createOrder', kind() === 'b' ? Object.assign(base, { beneficiary: $d('#mpb').value, type: $d('#mpt').value, stage: $d('#mps').value, recipient: $d('#mprc').value })
+        : Object.assign(base, { kind: 'op', payee: $d('#mppy').value, cat: $d('#mpc').value })); num = r.num;
+      const o = (await call('openOrders')).find(x => x.num === num); if (!o) throw new Error('تعذّر العثور على السند ' + num + '.'); oid = o.id;
+      await call('payOrderManual', { id: oid, date: date, hijri: hijri(date) });
+    } catch (e) {
+      if (oid) { try { await call('cancelOrder', { id: oid, reason: 'فشل التسجيل اليدوي' }); } catch (e2) { } }
+      busy = false; $d('#mpok').disabled = false; return err(String(e.message || e) + (oid ? ' — أُلغي السند ولم يُسجَّل صرف.' : '')); }
+    d.close(); d.remove(); toast('صدر سند الصرف رقم ' + num + ' وسُجّل الصرف'); await voucher(oid, kind() === 'o');
+  });
+  d.addEventListener('cancel', () => d.remove()); d.showModal ? d.showModal() : d.setAttribute('open', '');
+  await loadBen();
 }
 function pickBen() {
   if (!BEN.length) return toast('أضف مستفيدًا أولًا', true);
